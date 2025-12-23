@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Typing Speed Test</title>
+
+  <link rel="stylesheet" href="./dist/style.css">
+  <!-- font-awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body>
+  <div class="bg-black min-h-[100vh] w-full">
+    <div class="container px-4 py-3 mx-auto max-w-[1200px]">
+      <!-- 
+        topper
+      -->
+      <div class="topper flex justify-between">
+        <img src="./assets/images/logo-small.svg" alt="">
+
+        <div class="flex w-fit items-center justify-between gap-2">
+          <img src="./assets/images/icon-personal-best.svg" alt="best">
+          <p class="text-neutral-400">Best: <span class="text-white" Best-WPM>92 WPM</span></p>
+        </div>
+      </div>
+
+
+      <div class="hidden" hide-all>
+
+        <div class="md:flex">
+          <!-- 
+                states
+              -->
+          <div class="flex text-neutral-400 my-5 px-6 justify-around ">
+            <div class="text-center flex-grow border-e border-neutral-600 md:flex md:gap-1 md:px-4 md:items-center">
+              WPM:
+              <p class="text-white font-bold text-lg" WPM>40</p>
+            </div>
+        
+            <div class="text-center flex-grow border-e border-neutral-600 md:flex md:gap-1 md:px-4 md:items-center">
+              Accuracy:
+              <p class="text-red-500 font-bold text-lg" accuracy>94%</p>
+            </div>
+        
+            <div class="text-center flex-grow md:flex md:gap-1 md:px-4 md:items-center">
+              Time:
+              <p class="text-yellow-400 font-bold text-lg" time>0:60</p>
+            </div>
+          </div>
+        
+          <!-- 
+                Options
+              -->
+          <div class="text-white flex gap-2">
+            <div class="flex flex-grow justify-center items-center gap-2 relative border border-neutral-400 rounded-md p-0.5 md:border-0"
+              options-menu-toggler>
+              <p Defficulty>Easy</p>
+              <img src="./assets/images/icon-down-arrow.svg" alt="">
+        
+              <ul class="absolute w-full h-fit top-9 left-0 bg-neutral-800  rounded-lg z-20
+              md:relative md:flex md:top-0 
+              " options-menu>
+                <li class="flex items-center gap-3 py-1.5 px-2 border-b border-neutral-600 active">
+                  <div class="circle w-3.5 h-3.5 border border-white rounded-full active"></div>
+                  <p>Easy</p>
+                </li>
+                <li class="flex items-center gap-3 py-1.5 px-2 border-b border-neutral-600">
+                  <div class="circle w-3.5 h-3.5 border border-white rounded-full"></div>
+                  <p>Medium</p>
+                </li>
+                <li class="flex items-center gap-3 py-1.5 px-2">
+                  <div class="circle w-3.5 h-3.5 border border-white rounded-full"></div>
+                  <p>Hard</p>
+                </li>
+              </ul>
+            </div>
+            <div class="flex flex-grow justify-center items-center gap-2 relative border border-neutral-400 rounded-md p-0.5 md:border-0"
+              options-menu-toggler>
+              <p time>Timed(60s)</p>
+              <img src="./assets/images/icon-down-arrow.svg" alt="">
+        
+              <ul class="absolute w-full h-fit top-9 left-0 bg-neutral-800  rounded-lg z-20
+              md:relative md:flex md:top-0 
+              " options-menu>
+                <li class="flex items-center gap-3 py-1.5 px-2 border-b border-neutral-600 active">
+                  <div class="circle w-3.5 h-3.5 border border-white rounded-full active"></div>
+                  <p>Timed(60s)</p>
+                </li>
+                <li class="flex items-center gap-3 py-1.5 px-2">
+                  <div class="circle w-3.5 h-3.5 border border-white rounded-full"></div>
+                  <p>Passage</p>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <!-- 
+        Input Place
+      -->
+        <div class="py-10 px-3 border-t border-b border-neutral-500 mt-3 relative">
+          <label id="text" for="input" class=""></label>
+          <input id="input" autocomplete="off" name="input" class="sr-only">
+
+          <div
+            class="absolute top-0 left-0 w-full h-full z-10 flex flex-col items-center justify-center backdrop-blur-sm "
+            blur-screen>
+            <button class="bg-blue-500 px-4 py-2 text-white rounded-md" start-btn>Start Typing Test</button>
+            <p class="text-white mt-2">Or click the Text and Start typing</p>
+          </div>
+        </div>
+
+        <button class="text-white flex mx-auto rounded-lg mt-5 items-center justify-center px-3 py-1.5 bg-neutral-600" restart-test>Restart Test
+          <i class="fa-solid fa-rotate-left text-lg text-white"></i>
+        </button>
+      </div>
+
+      <div class="text-complete flex flex-col items-center mt-5 relative z-50" result-card>
+        <img src="./assets/images/icon-completed.svg" alt="true" class="image-shadow" top-image>
+        <h2 class="text-white mt-8 font-bold text-3xl" >Test Complete</h2>
+        <p class="text-neutral-500 text-lg text-center max-w-[80%]">Solid run. Keep pushing to beat you high score.</p>
+        <div class="px-6 py-2 border border-neutral-700 rounded-md w-full mt-4">
+          <h2 class="text-neutral-500 text-xl">WPM:</h2>
+          <p class="text-white text-lg font-bold" text-completed-wpm>85</p>
+        </div>
+
+        <div class="px-6 py-2 border border-neutral-700 rounded-md w-full mt-4">
+          <h2 class="text-neutral-500 text-xl">Accuracy:</h2>
+          <p class="text-white text-lg font-bold" text-completed-accuracy>85</p>
+        </div>
+
+        <div class="px-6 py-2 border border-neutral-700 rounded-md w-full mt-4">
+          <h2 class="text-neutral-500 text-xl">Characters:</h2>
+          <p class="text-white text-lg font-bold" text-completed-chars>
+            <span class="text-green-500">120</span><span class="text-neutral-500">/</span><span class="text-red-500">5</span>
+          </p>
+        </div>
+
+        <button class="flex items-center justify-center gap-3 bg-white text-black px-5 py-2 rounded-lg mt-7" go-again>
+          Go Again 
+          <i class="fa-solid fa-rotate-left text-lg text-black"></i>
+        </button>
+
+
+        <img src="./assets/images/pattern-star-1.svg" class="absolute top-[100%] right-10 max-w-10 z-10 pointer-events-none" decoration-Task-Complete>
+        <img src="./assets/images/pattern-star-2.svg" class="absolute top-4 left-5 max-w-10 z-10 pointer-events-none" decoration-Task-Complete>
+        <img src="./assets/images/pattern-confetti.svg" class="absolute top-[100%] h-60 object-cover w-full z-10 pointer-events-none" decoration-new-wpm>
+      </div>
+    </div>
+  </div>
+
+  <script src="./dist/main.js"></script>
+</body>
+
+</html>
