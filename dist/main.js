@@ -73,7 +73,7 @@ optionsMenus.forEach((ele, i) => {
 });
 
 async function getData() {
-  const res = await fetch("./assets/data.json");
+  const res = await fetch("https://3gme.github.io/Typing-Speed-test/assets/data.json");
   const data = await res.json();
   return data;
 }
@@ -124,6 +124,7 @@ async function main() {
   hideAll.classList.remove("hidden");
   resultCard.classList.add("hidden");
   clearInterval(intervalID);
+  Timer.textContent = "00";
   await getText();
   await updateText();
   blurScreen.classList.add("flex");
@@ -148,10 +149,10 @@ document.addEventListener("click", (e) => {
     console.log(e.target);
     blurScreen.classList.remove("flex");
     blurScreen.classList.add("hidden");
-
+    input.focus();
+    
     if (time === "Timed(60s)") {
       duration = 60;
-      input.focus();
       TimerModeStart(duration);
     } else PassageModeStart(Date.now());
   }
@@ -367,7 +368,3 @@ restartTest.addEventListener("click", (e) => {
   main();
 });
 
-
-function updatabestwpminscreen(bestwpm) {
-
-}
