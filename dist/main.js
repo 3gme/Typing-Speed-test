@@ -1,5 +1,5 @@
 const optionsMenus = Array.from(
-  document.querySelectorAll("[options-menu-toggler]")
+  document.querySelectorAll("[options-menu-toggler]"),
 );
 const defficulties = Array.from(optionsMenus[0].querySelectorAll("li"));
 const optionsDef = document.querySelector("[Defficulty]");
@@ -58,10 +58,10 @@ optionsMenus.forEach((ele, i) => {
       li.addEventListener("click", (e) => {
         Lis.forEach((LLii) => {
           LLii.querySelector(".circle").classList.remove("active");
-          LLii.classList.remove('active')
+          LLii.classList.remove("active");
         });
         li.querySelector(".circle").classList.add("active");
-        li.classList.add('active');
+        li.classList.add("active");
         let p = li.querySelector("p");
         let pp = ele.querySelector("p");
         pp.innerHTML = p.innerHTML;
@@ -73,7 +73,9 @@ optionsMenus.forEach((ele, i) => {
 });
 
 async function getData() {
-  const res = await fetch("https://3gme.github.io/Typing-Speed-test/assets/data.json");
+  const res = await fetch(
+    "https://mahmoud-ezzat-elagamy.github.io/Typing-Speed-test/assets/data.json",
+  );
   const data = await res.json();
   return data;
 }
@@ -87,6 +89,7 @@ async function getText() {
   if (defficulityIntered === "easy") text = easy[rndNum].text;
   else if (defficulityIntered === "medium") text = medium[rndNum].text;
   else if (defficulityIntered === "hard") text = hard[rndNum].text;
+  console.log("text:", text);
   return text;
 }
 
@@ -150,7 +153,7 @@ document.addEventListener("click", (e) => {
     blurScreen.classList.remove("flex");
     blurScreen.classList.add("hidden");
     input.focus();
-    
+
     if (time === "Timed(60s)") {
       duration = 60;
       TimerModeStart(duration);
@@ -316,7 +319,7 @@ function showResults(wpm, accuracy, oldBest, correct, wrong) {
   const wpmbox = document.querySelector("[text-completed-wpm]");
   const accuracyBox = document.querySelector("[text-completed-accuracy]");
   const charspans = Array.from(
-    document.querySelectorAll("[text-completed-chars] span")
+    document.querySelectorAll("[text-completed-chars] span"),
   );
 
   hideAll.classList.add("hidden");
@@ -327,10 +330,10 @@ function showResults(wpm, accuracy, oldBest, correct, wrong) {
   charspans[2].textContent = wrong;
 
   const imgOfNewRecord = Array.from(
-    document.querySelectorAll("[decoration-new-wpm]")
+    document.querySelectorAll("[decoration-new-wpm]"),
   );
   const imgOfNormalComplete = Array.from(
-    document.querySelectorAll("[decoration-Task-Complete]")
+    document.querySelectorAll("[decoration-Task-Complete]"),
   );
   const topImage = document.querySelector("[top-image]");
   const h2Place = document.querySelector("[result-card] > h2");
@@ -367,4 +370,3 @@ goAgain.addEventListener("click", (e) => {
 restartTest.addEventListener("click", (e) => {
   main();
 });
-
